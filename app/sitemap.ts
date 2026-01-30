@@ -39,7 +39,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   
   // 제외할 경로 필터링
   const filteredRoutes = routes.filter((route) => {
-    return !route.includes('/test') && !route.includes('/components-showcase')
+    return !route.includes('/test') &&
+           !route.includes('/components-showcase') &&
+           route !== '/franchise'
   })
   
   return filteredRoutes.map((route) => ({

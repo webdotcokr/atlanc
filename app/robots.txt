@@ -1,5 +1,6 @@
 User-Agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /franchise/
 
 Sitemap: https://atlanc.co.kr/sitemap.xml
