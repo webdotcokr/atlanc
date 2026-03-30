@@ -526,7 +526,7 @@ export default function Home() {
                   <p className="mt-1">
                     <span className="mr-2 text-white">영업시간</span>
                     <span className="text-[var(--color-extended-gray-400)]">
-                      10:00 ~ 21:00 (매주 화요일 휴무)
+                      10:00 ~ 21:00
                     </span>
                   </p>
                 </div>
@@ -547,7 +547,7 @@ export default function Home() {
                   <p className="mt-1">
                     <span className="mr-2 text-white">영업시간</span>
                     <span className="text-[var(--color-extended-gray-400)]">
-                      11:00 ~ 20:00 (매주 수요일 휴무)
+                      11:00 ~ 20:00
                     </span>
                   </p>
                 </div>
@@ -555,7 +555,7 @@ export default function Home() {
               <StaggerItem animation="fadeInUp">
                 <div>
                   <img
-                    src="/virtual-office.webp"
+                    src="/wangsimni.webp"
                     alt="아뜰랑 가맹점"
                     className="w-full h-auto"
                   />
@@ -563,12 +563,12 @@ export default function Home() {
                     3호점
                   </p>
                   <h3 className="text-2xl font-bold mt-2 text-white">
-                    아뜰랑 OO점
+                    아뜰랑 왕십리점
                   </h3>
                   <p className="mt-1">
                     <span className="mr-2 text-white">영업시간</span>
                     <span className="text-[var(--color-extended-gray-400)]">
-                      11:00 ~ 20:00 (매주 수요일 휴무)
+                      11:00 ~ 20:00
                     </span>
                   </p>
                 </div>

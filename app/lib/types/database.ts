@@ -2,7 +2,7 @@
 
 export interface Designer {
   id: string;
-  location: 'sinsa' | 'konkuk';
+  location: 'sinsa' | 'konkuk' | 'wangsimni';
   name: string;
   position: string;
   image: string;
@@ -19,7 +19,7 @@ export interface Designer {
 }
 
 export interface DesignerInsert {
-  location: 'sinsa' | 'konkuk';
+  location: 'sinsa' | 'konkuk' | 'wangsimni';
   name: string;
   position: string;
   image: string;
@@ -34,7 +34,7 @@ export interface DesignerInsert {
 }
 
 export interface DesignerUpdate {
-  location?: 'sinsa' | 'konkuk';
+  location?: 'sinsa' | 'konkuk' | 'wangsimni';
   name?: string;
   position?: string;
   image?: string;
@@ -51,7 +51,7 @@ export interface DesignerUpdate {
 // Frontend-friendly designer format
 export interface DesignerDisplay {
   id: string;
-  location: 'sinsa' | 'konkuk';
+  location: 'sinsa' | 'konkuk' | 'wangsimni';
   name: string;
   position: string;
   image: string;

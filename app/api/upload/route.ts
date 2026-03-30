@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
     }
 
-    if (!location || (location !== 'sinsa' && location !== 'konkuk')) {
+    if (!location || (location !== 'sinsa' && location !== 'konkuk' && location !== 'wangsimni')) {
       return NextResponse.json({ error: 'Invalid location' }, { status: 400 });
     }
 

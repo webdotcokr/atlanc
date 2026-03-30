@@ -41,7 +41,7 @@ export async function GET(request: Request) {
       query = query.eq('is_active', true);
     }
 
-    if (location && (location === 'sinsa' || location === 'konkuk')) {
+    if (location && (location === 'sinsa' || location === 'konkuk' || location === 'wangsimni')) {
       query = query.eq('location', location);
     }
 
@@ -89,9 +89,9 @@ export async function POST(request: Request) {
       }
     }
 
-    if (body.location !== 'sinsa' && body.location !== 'konkuk') {
+    if (body.location !== 'sinsa' && body.location !== 'konkuk' && body.location !== 'wangsimni') {
       return NextResponse.json(
-        { error: 'Location must be sinsa or konkuk' },
+        { error: 'Location must be sinsa, konkuk, or wangsimni' },
         { status: 400 }
       );
     }
@@ -162,9 +162,9 @@ export async function PUT(request: Request) {
     const updateData: DesignerUpdate = {};
 
     if (body.location !== undefined) {
-      if (body.location !== 'sinsa' && body.location !== 'konkuk') {
+      if (body.location !== 'sinsa' && body.location !== 'konkuk' && body.location !== 'wangsimni') {
         return NextResponse.json(
-          { error: 'Location must be sinsa or konkuk' },
+          { error: 'Location must be sinsa, konkuk, or wangsimni' },
           { status: 400 }
         );
       }

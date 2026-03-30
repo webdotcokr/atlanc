@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import { DesignerCard, SlideArrows } from '../components/ui';
@@ -52,7 +52,7 @@ interface Designer {
 }
 
 // Fallback designer data (used when API is not available)
-const fallbackDesignersData: { sinsa: Designer[]; konkuk: Designer[] } = {
+const fallbackDesignersData: { sinsa: Designer[]; konkuk: Designer[]; wangsimni: Designer[] } = {
   sinsa: [
     {
       id: 1,
@@ -223,82 +223,95 @@ const fallbackDesignersData: { sinsa: Designer[]; konkuk: Designer[] } = {
       },
       description: '스타일은 바뀌어도, 인생머리는 진심에서 시작됩니다.'
     }
+  ],
+  wangsimni: [
+    {
+      id: 1,
+      name: '찬희',
+      position: '수석 디자이너',
+      image: '/wangsimni/찬희.webp',
+      social: {
+        wonbar: '',
+        instagram: '@atlanc_ch'
+      },
+      urls: {
+        instagram: 'https://www.instagram.com/atlanc_ch',
+        booking: ''
+      },
+      description: '청담에서의 경험 바탕으로\n아뜰랑맨즈헤어에서 새로운 시작을 합니다.\n남성 헤어는 작은 차이로 분위기가 달라진다고 생각합니다.\n두상과 얼굴형에 맞춘 정교한 커트,\n손질까지 편한 스타일을 제안해드립니다.\n과하지 않지만 확실하게 달라지는 변화,\n직접 경험해보세요.\n한 분 한 분 충분한 상담 후 디자인해드립니다 :)'
+    },
+    {
+      id: 2,
+      name: '민욱',
+      position: '디자이너',
+      image: '/wangsimni/민욱.webp',
+      social: {
+        wonbar: '',
+        instagram: '@atlanc_minuk'
+      },
+      urls: {
+        instagram: 'https://www.instagram.com/atlanc_minuk',
+        booking: ''
+      },
+      description: '같은 스타일을 해도 왜 어떤 사람은 잘 어울리고,\n어떤 사람은 어색해 보일까요?\n답은 두상과 얼굴형에 있습니다.\n유행 스타일을 흉내 내는 것만으로는\n절대 나에게 어울리는 머리가 될 수 없습니다.\n개개인마다 다른 두상을 분석해\n가장 자연스럽고 균형 잡힌 형태로 교정하고 디자인합니다.\n트렌드는 빠르게 변하지만\n어울리는 형태의 기본은 변하지 않습니다.\n한 번의 시술이 아닌,\n이미지가 달라지는 경험을 원하신다면 편하게 예약 주세요.'
+    },
+    {
+      id: 3,
+      name: '지민',
+      position: '디자이너',
+      image: '/wangsimni/지민.webp',
+      social: {
+        wonbar: '',
+        instagram: '@atlanc_jimin'
+      },
+      urls: {
+        instagram: 'https://www.instagram.com/atlanc_jimin',
+        booking: ''
+      },
+      description: '[맨즈헤어 전문 시스루 댄디 ㅣ 텍스쳐컷 ㅣ 세미리프 ㅣ 리프컷 전문]\n디자이너 지민입니다.\n자연스러운 흐름과 세련된 디테일을 바탕으로,\n고객님의 얼굴형과 분위기에 가장 잘 어울리는 스타일을 찾아드립니다.\n트렌드와 개성을 조화롭게 담아내어 특별한 변화를 선사합니다.\n섬세한 손길로 완성되는 차별화된 컷,\n당신만의 매력을 가장 자연스럽게 표현해드리겠습니다.'
+    },
+    {
+      id: 4,
+      name: '승진',
+      position: '디자이너',
+      image: '/wangsimni/승진.webp',
+      social: {
+        wonbar: '',
+        instagram: '@atlanc_sjin'
+      },
+      urls: {
+        instagram: 'https://www.instagram.com/atlanc_sjin',
+        booking: ''
+      },
+      description: '[쉐도우펌&아이롱펌/1:1맞춤 컨설팅]\n당신의 일상에 가장 가벼운 \'트렌드\'를 입혀드립니다\n안녕하세요, 아뜰랑 맨즈헤어 승진입니다.\n저는 답답하고 뭉치는 스타일보다, 가볍고 흐르는 듯한 텍스처 디자인을 추구합니다.\n상담이 디테일할수록 결과는 완벽해집니다.\n충분한 소통을 통해 \'어울리는 스타일\'과 \'원하는 니즈\'의 접점을 찾아, 컨설팅 해드리겠습니다!'
+    }
   ]
 };
 
-// Hero slide data - 더 많은 슬라이드 추가하여 loop 효과 개선
-const heroSlides = [
-  {
-    id: 1,
-    image: '/sinsa/태원빠.webp',
-    quote: '항상 저희 아뜰랑 맨즈헤어를\n빛나게 해주셔서 감사합니다!!',
-    author: '태원 대표원장'
-  },
-  {
-    id: 2,
-    image: '/sinsa/다애.webp',
-    quote: '| 컨설팅 마스터 | ’일상 속 완벽한 변화는 헤어스타일로부터 시작됩니다.‘ 두상과 얼굴형에 가장 최적인 당신만의 이미지를 디자인합니다.',
-    author: '다애 실장'
-  },
-  {
-    id: 3,
-    image: '/sinsa/서한.webp',
-    quote: '편한 손질로 하루의 시작을 \n행복하게 만들어드립니다!',
-    author: '서한 디자이너'
-  },
-  {
-    id: 4,
-    image: '/sinsa/수현.webp',
-    quote: '여자들이 좋아하는 꾸안꾸 느낌의 네추럴한 스타일을 추구합니다. 지나치게 화려하거나 인위적이지 않은, 가볍고 손질이 편한 디자인으로 고객님 본연의 아름다움을 살려 드리겠습니다!!',
-    author: '수현 디자이너'
-  },
-  {
-    id: 5,
-    image: '/sinsa/승빈.webp',
-    quote: '대한민국 남성의 두상·모질·라이프스타일까지 고려한 1:1 맞춤 헤어 컨설턴트, 승빈T',
-    author: '승빈 디자이너'
-  },
-  {
-    id: 6,
-    image: '/sinsa/범.webp',
-    quote: '샤프하고 트렌디한 디자인을 추구합니다. 간편한 손질과 요즘 느낌의 멋스러운 포인트로, 본인이 가진 개성과 분위기를 살린 멋을 만들어 드립니다!!',
-    author: '범 디자이너'
-  },
-  {
-    id: 7,
-    image: '/konkuk/민종.webp',
-    quote: '대화와 디테일로 당신만의 분위기를 디자인해, 더 나은 하루를 만들어드립니다.',
-    author: '민종 원장'
-  },
-  {
-    id: 8,
-    image: '/konkuk/영재.webp',
-    quote: '헤어스타일 하나로 당신의 인생이 달라지게 만들어 드리겠습니다!',
-    author: '영재 팀장'
-  },
-  {
-    id: 9,
-    image: '/konkuk/새로.webp',
-    quote: '[당신만을 위한 1:1 맞춤 컨설팅] 실패 없는 맞춤 컨설팅으로 디테일한 디자인을 선물해드립니다.',
-    author: '새로 디자이너'
-  },
-  {
-    id: 10,
-    image: '/konkuk/승원.webp',
-    quote: '스타일은 바뀌어도, \n인생머리는 진심에서 시작됩니다.',
-    author: '승원 디자이너'
-  },
-];
-
 
 export default function DesignersPage() {
-  const [activeTab, setActiveTab] = useState<'sinsa' | 'konkuk'>('sinsa');
+  const [activeTab, setActiveTab] = useState<'sinsa' | 'konkuk' | 'wangsimni'>('sinsa');
   const [swiperInstance, setSwiperInstance] = useState<{
     slidePrev: () => void;
     slideNext: () => void;
   } | null>(null);
-  const [designersData, setDesignersData] = useState<{ sinsa: Designer[]; konkuk: Designer[] }>(fallbackDesignersData);
+  const [designersData, setDesignersData] = useState<{ sinsa: Designer[]; konkuk: Designer[]; wangsimni: Designer[] }>(fallbackDesignersData);
   const [loading, setLoading] = useState(true);
+
+  // DB 디자이너 데이터에서 슬라이드 자동 생성
+  const heroSlides = useMemo(() => {
+    const allDesigners = [
+      ...designersData.sinsa,
+      ...designersData.konkuk,
+      ...designersData.wangsimni,
+    ];
+    return allDesigners.map((d, index) => ({
+      id: index + 1,
+      image: d.image,
+      quote: d.description,
+      author: `${d.name} ${d.position}`,
+    }));
+  }, [designersData]);
 
   useEffect(() => {
     async function fetchDesigners() {
@@ -310,12 +323,14 @@ export default function DesignersPage() {
             // Group designers by location
             const sinsa = data.designers.filter((d: Designer & { location: string }) => d.location === 'sinsa');
             const konkuk = data.designers.filter((d: Designer & { location: string }) => d.location === 'konkuk');
+            const wangsimni = data.designers.filter((d: Designer & { location: string }) => d.location === 'wangsimni');
 
             // Only update if we got data
-            if (sinsa.length > 0 || konkuk.length > 0) {
+            if (sinsa.length > 0 || konkuk.length > 0 || wangsimni.length > 0) {
               setDesignersData({
                 sinsa: sinsa.length > 0 ? sinsa : fallbackDesignersData.sinsa,
                 konkuk: konkuk.length > 0 ? konkuk : fallbackDesignersData.konkuk,
+                wangsimni: wangsimni.length > 0 ? wangsimni : fallbackDesignersData.wangsimni,
               });
             }
           }
@@ -473,12 +488,22 @@ export default function DesignersPage() {
               <button
                 onClick={() => setActiveTab('konkuk')}
                 className={`px-5 py-3 rounded-full text-base font-semibold transition-colors ${
-                  activeTab === 'konkuk' 
-                    ? 'bg-gray-800 text-[var(--color-primary-500)]' 
+                  activeTab === 'konkuk'
+                    ? 'bg-gray-800 text-[var(--color-primary-500)]'
                     : 'text-gray-400 hover:text-gray-600'
                 }`}
               >
                 아뜰랑 건대점
+              </button>
+              <button
+                onClick={() => setActiveTab('wangsimni')}
+                className={`px-5 py-3 rounded-full text-base font-semibold transition-colors ${
+                  activeTab === 'wangsimni'
+                    ? 'bg-gray-800 text-[var(--color-primary-500)]'
+                    : 'text-gray-400 hover:text-gray-600'
+                }`}
+              >
+                아뜰랑 왕십리점
               </button>
             </div>
           </MotionWrapper>
