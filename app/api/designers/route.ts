@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { createServerClient } from '@/app/lib/supabase/server';
 import { validateSession } from '@/app/lib/auth';
 import { toDesignerDisplay, type Designer, type DesignerInsert, type DesignerUpdate } from '@/app/lib/types/database';
@@ -127,6 +128,7 @@ export async function POST(request: Request) {
       );
     }
 
+    revalidatePath('/designers');
     return NextResponse.json(
       { success: true, designer: toDesignerDisplay(data as Designer) },
       { status: 201 }
@@ -204,6 +206,7 @@ export async function PUT(request: Request) {
       );
     }
 
+    revalidatePath('/designers');
     return NextResponse.json({
       success: true,
       designer: toDesignerDisplay(data as Designer),
@@ -247,6 +250,7 @@ export async function DELETE(request: Request) {
       );
     }
 
+    revalidatePath('/designers');
     return NextResponse.json({
       success: true,
       message: 'Designer deleted successfully',
