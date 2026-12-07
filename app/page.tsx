@@ -4,7 +4,7 @@ import Section1 from "./components/sections/Section1";
 import Section2Client from "./components/sections/Section2Client";
 import Section3 from "./components/sections/Section3";
 import NewsClient, { NewsItem } from "./components/sections/NewsClient";
-import BeforeAfterSlider from "./components/ui/BeforeAfterSlider";
+import BeforeAfterCarousel from "./components/ui/BeforeAfterCarousel";
 import { SynchronizedSliderProvider } from "./components/ui/SynchronizedSliderContext";
 import ReviewInfo from "./components/ui/review-info";
 import MotionWrapper, {
@@ -86,38 +86,9 @@ export default function Home() {
                 인상은 완전히 달라집니다.
               </p>
             </MotionWrapper>
-            <div className="mt-10">
-              <StaggerContainer
-                className="grid grid-cols-3 max-md:grid-cols-1 gap-6 max-md:gap-4"
-                staggerDelay={0.15}
-                delay={0.4}
-              >
-                <StaggerItem animation="fadeInUp">
-                  <BeforeAfterSlider
-                    beforeImage="before/before-1.webp"
-                    afterImage="after/after-1.webp"
-                    beforeLabel="BEFORE"
-                    afterLabel="AFTER"
-                  />
-                </StaggerItem>
-                <StaggerItem animation="fadeInUp">
-                  <BeforeAfterSlider
-                    beforeImage="before/before-2.webp"
-                    afterImage="after/after-2.webp"
-                    beforeLabel="BEFORE"
-                    afterLabel="AFTER"
-                  />
-                </StaggerItem>
-                <StaggerItem animation="fadeInUp">
-                  <BeforeAfterSlider
-                    beforeImage="before/before-3.webp"
-                    afterImage="after/after-3.webp"
-                    beforeLabel="BEFORE"
-                    afterLabel="AFTER"
-                  />
-                </StaggerItem>
-              </StaggerContainer>
-            </div>
+            <MotionWrapper className="mt-10" animation="fadeInUp" delay={0.4}>
+              <BeforeAfterCarousel />
+            </MotionWrapper>
           </div>
         </section>
       </SynchronizedSliderProvider>
