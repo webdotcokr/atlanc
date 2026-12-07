@@ -8,7 +8,7 @@ import type { DesignerDisplay } from '@/app/lib/types/database';
 
 export default function DesignersPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'sinsa' | 'konkuk' | 'wangsimni'>('sinsa');
+  const [activeTab, setActiveTab] = useState<'sinsa' | 'konkuk' | 'wangsimni' | 'apgujeong'>('sinsa');
   const [designers, setDesigners] = useState<DesignerDisplay[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
@@ -35,6 +35,7 @@ export default function DesignersPage() {
   const sinsaCount = designers.filter(d => d.location === 'sinsa').length;
   const konkukCount = designers.filter(d => d.location === 'konkuk').length;
   const wangsimniCount = designers.filter(d => d.location === 'wangsimni').length;
+  const apgujeongCount = designers.filter(d => d.location === 'apgujeong').length;
 
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`"${name}" 디자이너를 삭제하시겠습니까?`)) return;
@@ -96,6 +97,7 @@ export default function DesignersPage() {
         sinsaCount={sinsaCount}
         konkukCount={konkukCount}
         wangsimniCount={wangsimniCount}
+        apgujeongCount={apgujeongCount}
       />
 
       {loading ? (

@@ -148,7 +148,7 @@ export default function DesignerForm({ designer, mode }: DesignerFormProps) {
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni",
+                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni" | "apgujeong",
                 })
               }
               className="mr-2"
@@ -164,7 +164,7 @@ export default function DesignerForm({ designer, mode }: DesignerFormProps) {
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni",
+                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni" | "apgujeong",
                 })
               }
               className="mr-2"
@@ -180,12 +180,28 @@ export default function DesignerForm({ designer, mode }: DesignerFormProps) {
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni",
+                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni" | "apgujeong",
                 })
               }
               className="mr-2"
             />
             왕십리점
+          </label>
+          <label className="flex items-center">
+            <input
+              type="radio"
+              name="location"
+              value="apgujeong"
+              checked={formData.location === "apgujeong"}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  location: e.target.value as "sinsa" | "konkuk" | "wangsimni" | "apgujeong",
+                })
+              }
+              className="mr-2"
+            />
+            압구정점
           </label>
         </div>
       </div>

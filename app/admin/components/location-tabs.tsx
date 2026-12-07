@@ -1,11 +1,12 @@
 'use client';
 
 interface LocationTabsProps {
-  activeTab: 'sinsa' | 'konkuk' | 'wangsimni';
-  onTabChange: (tab: 'sinsa' | 'konkuk' | 'wangsimni') => void;
+  activeTab: 'sinsa' | 'konkuk' | 'wangsimni' | 'apgujeong';
+  onTabChange: (tab: 'sinsa' | 'konkuk' | 'wangsimni' | 'apgujeong') => void;
   sinsaCount?: number;
   konkukCount?: number;
   wangsimniCount?: number;
+  apgujeongCount?: number;
 }
 
 export default function LocationTabs({
@@ -13,7 +14,8 @@ export default function LocationTabs({
   onTabChange,
   sinsaCount,
   konkukCount,
-  wangsimniCount
+  wangsimniCount,
+  apgujeongCount
 }: LocationTabsProps) {
   return (
     <div className="flex gap-2">
@@ -65,6 +67,23 @@ export default function LocationTabs({
             activeTab === 'wangsimni' ? 'bg-white/20' : 'bg-gray-200'
           }`}>
             {wangsimniCount}
+          </span>
+        )}
+      </button>
+      <button
+        onClick={() => onTabChange('apgujeong')}
+        className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+          activeTab === 'apgujeong'
+            ? 'bg-[#26D07C] text-white'
+            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        }`}
+      >
+        압구정점
+        {apgujeongCount !== undefined && (
+          <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
+            activeTab === 'apgujeong' ? 'bg-white/20' : 'bg-gray-200'
+          }`}>
+            {apgujeongCount}
           </span>
         )}
       </button>

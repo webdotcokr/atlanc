@@ -41,7 +41,7 @@ export async function GET(request: Request) {
       query = query.eq('is_active', true);
     }
 
-    if (location && (location === 'sinsa' || location === 'konkuk' || location === 'wangsimni')) {
+    if (location && (location === 'sinsa' || location === 'konkuk' || location === 'wangsimni' || location === 'apgujeong')) {
       query = query.eq('location', location);
     }
 
@@ -89,9 +89,9 @@ export async function POST(request: Request) {
       }
     }
 
-    if (body.location !== 'sinsa' && body.location !== 'konkuk' && body.location !== 'wangsimni') {
+    if (body.location !== 'sinsa' && body.location !== 'konkuk' && body.location !== 'wangsimni' && body.location !== 'apgujeong') {
       return NextResponse.json(
-        { error: 'Location must be sinsa, konkuk, or wangsimni' },
+        { error: 'Location must be sinsa, konkuk, wangsimni, or apgujeong' },
         { status: 400 }
       );
     }
@@ -162,9 +162,9 @@ export async function PUT(request: Request) {
     const updateData: DesignerUpdate = {};
 
     if (body.location !== undefined) {
-      if (body.location !== 'sinsa' && body.location !== 'konkuk' && body.location !== 'wangsimni') {
+      if (body.location !== 'sinsa' && body.location !== 'konkuk' && body.location !== 'wangsimni' && body.location !== 'apgujeong') {
         return NextResponse.json(
-          { error: 'Location must be sinsa, konkuk, or wangsimni' },
+          { error: 'Location must be sinsa, konkuk, wangsimni, or apgujeong' },
           { status: 400 }
         );
       }

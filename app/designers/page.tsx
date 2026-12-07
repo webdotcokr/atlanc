@@ -52,7 +52,7 @@ interface Designer {
 }
 
 // Fallback designer data (used when API is not available)
-const fallbackDesignersData: { sinsa: Designer[]; konkuk: Designer[]; wangsimni: Designer[] } = {
+const fallbackDesignersData: { sinsa: Designer[]; konkuk: Designer[]; wangsimni: Designer[]; apgujeong: Designer[] } = {
   sinsa: [
     {
       id: 1,
@@ -285,17 +285,18 @@ const fallbackDesignersData: { sinsa: Designer[]; konkuk: Designer[]; wangsimni:
       },
       description: '[쉐도우펌&아이롱펌/1:1맞춤 컨설팅]\n당신의 일상에 가장 가벼운 \'트렌드\'를 입혀드립니다\n안녕하세요, 아뜰랑 맨즈헤어 승진입니다.\n저는 답답하고 뭉치는 스타일보다, 가볍고 흐르는 듯한 텍스처 디자인을 추구합니다.\n상담이 디테일할수록 결과는 완벽해집니다.\n충분한 소통을 통해 \'어울리는 스타일\'과 \'원하는 니즈\'의 접점을 찾아, 컨설팅 해드리겠습니다!'
     }
-  ]
+  ],
+  apgujeong: [],
 };
 
 
 export default function DesignersPage() {
-  const [activeTab, setActiveTab] = useState<'sinsa' | 'konkuk' | 'wangsimni'>('sinsa');
+  const [activeTab, setActiveTab] = useState<'sinsa' | 'konkuk' | 'wangsimni' | 'apgujeong'>('sinsa');
   const [swiperInstance, setSwiperInstance] = useState<{
     slidePrev: () => void;
     slideNext: () => void;
   } | null>(null);
-  const [designersData, setDesignersData] = useState<{ sinsa: Designer[]; konkuk: Designer[]; wangsimni: Designer[] }>(fallbackDesignersData);
+  const [designersData, setDesignersData] = useState<{ sinsa: Designer[]; konkuk: Designer[]; wangsimni: Designer[]; apgujeong: Designer[] }>(fallbackDesignersData);
   const [loading, setLoading] = useState(true);
 
   // DB 디자이너 데이터에서 슬라이드 자동 생성
@@ -304,6 +305,7 @@ export default function DesignersPage() {
       ...designersData.sinsa,
       ...designersData.konkuk,
       ...designersData.wangsimni,
+      ...designersData.apgujeong,
     ];
     return allDesigners.map((d, index) => ({
       id: index + 1,
@@ -324,13 +326,15 @@ export default function DesignersPage() {
             const sinsa = data.designers.filter((d: Designer & { location: string }) => d.location === 'sinsa');
             const konkuk = data.designers.filter((d: Designer & { location: string }) => d.location === 'konkuk');
             const wangsimni = data.designers.filter((d: Designer & { location: string }) => d.location === 'wangsimni');
+            const apgujeong = data.designers.filter((d: Designer & { location: string }) => d.location === 'apgujeong');
 
             // Only update if we got data
-            if (sinsa.length > 0 || konkuk.length > 0 || wangsimni.length > 0) {
+            if (sinsa.length > 0 || konkuk.length > 0 || wangsimni.length > 0 || apgujeong.length > 0) {
               setDesignersData({
                 sinsa: sinsa.length > 0 ? sinsa : fallbackDesignersData.sinsa,
                 konkuk: konkuk.length > 0 ? konkuk : fallbackDesignersData.konkuk,
                 wangsimni: wangsimni.length > 0 ? wangsimni : fallbackDesignersData.wangsimni,
+                apgujeong,
               });
             }
           }
@@ -505,6 +509,19 @@ export default function DesignersPage() {
               >
                 아뜰랑 왕십리점
               </button>
+              {/* 압구정점은 디자이너가 등록되면 탭이 보인다 */}
+              {designersData.apgujeong.length > 0 && (
+                <button
+                  onClick={() => setActiveTab('apgujeong')}
+                  className={`px-5 py-3 rounded-full text-base font-semibold transition-colors ${
+                    activeTab === 'apgujeong'
+                      ? 'bg-gray-800 text-[var(--color-primary-500)]'
+                      : 'text-gray-400 hover:text-gray-600'
+                  }`}
+                >
+                  아뜰랑 압구정점
+                </button>
+              )}
             </div>
           </MotionWrapper>
 
