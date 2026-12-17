@@ -201,7 +201,7 @@ export default function DesignerForm({ designer, mode }: DesignerFormProps) {
               }
               className="mr-2"
             />
-            압구정점
+            더 블랙
           </label>
         </div>
       </div>

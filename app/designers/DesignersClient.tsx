@@ -299,7 +299,7 @@ export default function DesignersClient({ initialData }: { initialData: Designer
     slideNext: () => void;
   } | null>(null);
   // 서버에서 받은 DB 목록으로 바로 그린다 (폴백 깜빡임 방지). DB 가 비었을 때만 폴백.
-  // 지점에 DB 디자이너가 없으면 그 지점만 폴백 (예전 동작 유지). 압구정은 폴백 없음.
+  // 지점에 DB 디자이너가 없으면 그 지점만 폴백 (예전 동작 유지). 더 블랙은 폴백 없음.
   const designersData: DesignersByLocation = initialData
     ? {
         sinsa: initialData.sinsa.length ? initialData.sinsa : fallbackDesignersData.sinsa,
@@ -486,7 +486,7 @@ export default function DesignersClient({ initialData }: { initialData: Designer
               >
                 아뜰랑 왕십리점
               </button>
-              {/* 압구정점은 디자이너가 등록되면 탭이 보인다 */}
+              {/* 더 블랙은 디자이너가 등록되면 탭이 보인다 */}
               {designersData.apgujeong.length > 0 && (
                 <button
                   onClick={() => setActiveTab('apgujeong')}
@@ -496,7 +496,7 @@ export default function DesignersClient({ initialData }: { initialData: Designer
                       : 'text-gray-400 hover:text-gray-600'
                   }`}
                 >
-                  아뜰랑 압구정점
+                  아뜰랑 더 블랙
                 </button>
               )}
             </div>

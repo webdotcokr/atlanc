@@ -78,7 +78,7 @@ export default function LocationTabs({
             : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
         }`}
       >
-        압구정점
+        더 블랙
         {apgujeongCount !== undefined && (
           <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
             activeTab === 'apgujeong' ? 'bg-white/20' : 'bg-gray-200'
