@@ -289,7 +289,20 @@ export default function GuidePage() {
           </p>
         </Section>
 
-        <Section no={8} title="가맹 문의 확인">
+        <Section no={8} title="지점 관리">
+          <p>
+            메인 페이지 <b>LOCATION</b> 에 보이는 지점은 왼쪽 메뉴{' '}
+            <b>지점 관리</b> 에서 추가하고 수정합니다.
+          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>호점, 지점명, 영업시간, 사진, 표시 순서를 바꿀 수 있습니다.</li>
+            <li>
+              잠시 숨길 때는 상태 배지를 눌러 <b>비활성</b>으로 바꿉니다.
+            </li>
+          </ul>
+        </Section>
+
+        <Section no={9} title="가맹 문의 확인">
           <p>
             홈페이지 가맹 문의 폼으로 접수된 내용은 왼쪽 메뉴{' '}
             <b>가맹 문의</b> 에서 확인합니다.
@@ -303,7 +316,7 @@ export default function GuidePage() {
           </ul>
         </Section>
 
-        <Section no={9} title="자주 묻는 문제">
+        <Section no={10} title="자주 묻는 문제">
           <div className="divide-y divide-gray-100">
             {faq.map((item) => (
               <div key={item.q} className="py-4 first:pt-0 last:pb-0">

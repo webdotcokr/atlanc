@@ -12,8 +12,13 @@ import MotionWrapper, {
   StaggerItem,
 } from "./components/ui/motion-wrapper";
 import AnimatedCounter from "./components/ui/animated-counter";
+import { loadActiveStores } from "./lib/stores";
 
-export default function Home() {
+// 관리자에서 지점을 저장하면 API 가 revalidatePath("/") 로 즉시 갱신한다. 이 값은 안전망.
+export const revalidate = 3600;
+
+export default async function Home() {
+  const stores = await loadActiveStores();
   // Sample news data - this will be replaced with DB data later
   const newsData: NewsItem[] = [
     {
@@ -477,73 +482,35 @@ export default function Home() {
           </MotionWrapper>
           <div className="mt-10">
             <StaggerContainer
-              className="grid grid-cols-3 max-md:grid-cols-1 gap-8 max-md:gap-12"
+              className={`grid ${
+                stores.length > 3 ? "grid-cols-4 max-lg:grid-cols-2" : "grid-cols-3"
+              } max-md:grid-cols-1 gap-8 max-md:gap-12`}
               staggerDelay={0.15}
               delay={0.3}
             >
-              <StaggerItem animation="fadeInUp">
-                <div>
-                  <img
-                    src="/sinsa-office.webp"
-                    alt="아뜰랑 신사점"
-                    className="w-full h-auto"
-                  />
-                  <p className="mt-4 font-semibold text-[var(--color-primary-500)]">
-                    1호점
-                  </p>
-                  <h3 className="text-2xl font-bold mt-2 text-white">
-                    아뜰랑 신사점
-                  </h3>
-                  <p className="mt-1">
-                    <span className="mr-2 text-white">영업시간</span>
-                    <span className="text-[var(--color-extended-gray-400)]">
-                      10:00 ~ 21:00
-                    </span>
-                  </p>
-                </div>
-              </StaggerItem>
-              <StaggerItem animation="fadeInUp">
-                <div>
-                  <img
-                    src="/ku-office.webp"
-                    alt="아뜰랑 건대점"
-                    className="w-full h-auto"
-                  />
-                  <p className="mt-4 font-semibold text-[var(--color-primary-500)]">
-                    2호점
-                  </p>
-                  <h3 className="text-2xl font-bold mt-2 text-white">
-                    아뜰랑 건대점
-                  </h3>
-                  <p className="mt-1">
-                    <span className="mr-2 text-white">영업시간</span>
-                    <span className="text-[var(--color-extended-gray-400)]">
-                      11:00 ~ 20:00
-                    </span>
-                  </p>
-                </div>
-              </StaggerItem>
-              <StaggerItem animation="fadeInUp">
-                <div>
-                  <img
-                    src="/wangsimni.webp"
-                    alt="아뜰랑 가맹점"
-                    className="w-full h-auto"
-                  />
-                  <p className="mt-4 font-semibold text-[var(--color-primary-500)]">
-                    3호점
-                  </p>
-                  <h3 className="text-2xl font-bold mt-2 text-white">
-                    아뜰랑 왕십리점
-                  </h3>
-                  <p className="mt-1">
-                    <span className="mr-2 text-white">영업시간</span>
-                    <span className="text-[var(--color-extended-gray-400)]">
-                      11:00 ~ 20:00
-                    </span>
-                  </p>
-                </div>
-              </StaggerItem>
+              {stores.map((store) => (
+                <StaggerItem key={store.id} animation="fadeInUp">
+                  <div>
+                    <img
+                      src={store.image}
+                      alt={store.name}
+                      className="w-full aspect-[459/301] object-cover"
+                    />
+                    <p className="mt-4 font-semibold text-[var(--color-primary-500)]">
+                      {store.label}
+                    </p>
+                    <h3 className="text-2xl font-bold mt-2 text-white">
+                      {store.name}
+                    </h3>
+                    <p className="mt-1">
+                      <span className="mr-2 text-white">영업시간</span>
+                      <span className="text-[var(--color-extended-gray-400)]">
+                        {store.hours}
+                      </span>
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
             </StaggerContainer>
           </div>
         </div>
